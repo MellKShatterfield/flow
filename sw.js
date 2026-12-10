@@ -1,6 +1,6 @@
 /* FLOW · umfassendes Stabilitätsupdate
    Cache-Namespace isoliert halten und Offline-Fallbacks auf Navigation begrenzen. */
-const CACHE = 'flow-s-theme-52-v9-opacity-persist';
+const CACHE = 'flow-opacity-persist-v2';
 const ASSETS = [
   './',
   './index.html',
