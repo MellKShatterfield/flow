@@ -1,59 +1,42 @@
-/* FLOW · umfassendes Stabilitätsupdate
-   Cache-Namespace isoliert halten und Offline-Fallbacks auf Navigation begrenzen. */
-const CACHE = 'flow-opacity-render-v4-header';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icons/icon-32.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
-];
-
+/* FLOW – function and stability update. */
+const CACHE = 'flow-function-check-v5';
+const CORE = ['./index.html'];
+const OPTIONAL = ['./manifest.webmanifest','./icons/icon-32.png','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(CORE);
+    await Promise.allSettled(OPTIONAL.map(path => cache.add(path)));
+    await self.skipWaiting();
+  })());
 });
-
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys
-          .filter(key => key.startsWith('flow-') && key !== CACHE)
-          .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    await Promise.all((await caches.keys()).filter(key => key.startsWith('flow-') && key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
-
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET') return;
-
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
+    if (request.mode === 'navigate') {
+      try {
+        const response = await fetch(request, {cache:'no-cache'});
+        if (response.ok) {
+          try { await cache.put('./index.html', response.clone()); } catch (_) {}
+          return response;
+        }
+        return (await cache.match('./index.html')) || response;
+      } catch (_) { return (await cache.match('./index.html')) || Response.error(); }
+    }
     const cached = await cache.match(request);
     if (cached) return cached;
-
     try {
       const response = await fetch(request);
-      if (response && response.ok) {
-        await cache.put(request, response.clone());
-      }
+      if (response.ok) { try { await cache.put(request,response.clone()); } catch (_) {} }
       return response;
-    } catch (error) {
-      if (request.mode === 'navigate') {
-        return (await cache.match('./index.html')) || Response.error();
-      }
-      return Response.error();
-    }
+    } catch (_) { return Response.error(); }
   })());
 });
