@@ -1,5 +1,5 @@
 /* FLOW – function and stability update. */
-const CACHE = 'flow-function-check-v5';
+const CACHE = 'flow-calendar-edit-v6';
 const CORE = ['./index.html'];
 const OPTIONAL = ['./manifest.webmanifest','./icons/icon-32.png','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
