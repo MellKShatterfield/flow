@@ -1,0 +1,23 @@
+FLOW – Technischer Vergleich Version 11 / Version 12
+Basis: direkt eingesandtes GitHub-ZIP flow-main.zip.
+
+STARTDATEIEN
+Alte index.html: 13.784.647 Bytes.
+Neue index.html: 4.269 Bytes.
+Neue HTML-, CSS- und JavaScript-Kerndateien zusammen: 297.367 Bytes.
+Bei einem Bilddesign kommt das ausgewählte JPEG hinzu (ca. 31–374 KB).
+Manifest, Icons und späteres Offline-Caching sind nicht in diesem Vergleich enthalten.
+49 verschiedene Original-JPEGs für 52 Farbwelten; alle bytegenau erhalten.
+Die Gesamtgröße der ZIP sinkt weniger stark, da alle Bilder weiterhin enthalten sind.
+
+TESTS
+31 automatisierte Funktionstestgruppen in einer Node-Testumgebung, darunter Stimmungstags, Routinen, To-dos, Aufgabenplaner, Essens- und Fitnessdaten, Kalender, Einträge, Erfolge, Einstellungen und Farbwelten.
+6 Service-Worker-Testgruppen, darunter Cache-Installation, Offline-Zugriff, Versionswechsel, langsame Verbindung, getrennte Hintergrundbilder und Caching ohne erneute Downloads.
+Vergleich mit der Originalversion: 318 Reiter-Renderings, 159 Kalender-Renderings, 159 Dialog-Renderings, 3 Galeriekategorien; gleiche generierte sichtbare HTML-Strukturen (abgesehen von Bildpfaden).
+Abgleich von Statistik und Abzeichen bei simulierten 730 Tagen, 36 Routinen und 28 To-dos. Identische Daten und Ergebnisse.
+Symptomatische CPU-Messung in der Node-VM für den synthetischen großen Datenbestand: vorher 144,4 ms, nachher 78,5 ms. Keine Messung der tatsächlichen Startzeit auf einem Smartphone.
+Die CSS-Regeln, Hintergrund-JPEGs und Icons wurden nicht gestalterisch verändert.
+Die Browser-Datenspeicherung bleibt unverändert.
+
+NOCH AM GERÄT ZU PRÜFEN
+Erststart und erneutes Öffnen in Android/Opera auf dem Nothing Phone, Darstellung und Scrollen, PWA-Vollbild, Erhalt gespeicherter persönlicher Einträge beim Update, Offline-Start nach abgeschlossenem Caching. Die automatisierten Tests ersetzen keine reale visuelle oder haptische Prüfung. Das Update bitte erst nach privatem Datenbackup installieren.

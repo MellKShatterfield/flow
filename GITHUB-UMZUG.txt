@@ -1,3 +1,5 @@
+HISTORISCHES DOKUMENT (Version 11). Für das aktuelle Update gilt ausschließlich README.md; die unten genannten Dateipfade sind teilweise veraltet.
+
 FLOW VERSION 11 – GITHUB-UMZUG SCHRITT FÜR SCHRITT
 
 WICHTIG VORHER
