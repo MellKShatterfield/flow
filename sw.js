@@ -1,5 +1,5 @@
 /* FLOW – function and stability update. */
-const CACHE = 'flow-routine-ui-v7';
+const CACHE = 'flow-food-period-v8';
 const CORE = ['./index.html'];
 const OPTIONAL = ['./manifest.webmanifest','./icons/icon-32.png','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
